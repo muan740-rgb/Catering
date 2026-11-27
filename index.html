@@ -1,0 +1,2000 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Austin Ember Pizza — พิซซ่าเตาฟืนไม้โอ๊คสไตล์เท็กซัส</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-warm: #f2ebe0;
+      --surface-dark: #1d1613;
+      --ink: #1f1916;
+      --muted: #665a52;
+      --border: #e4dbce;
+      --ember: #c4451c;
+      --ember-hover: #a33612;
+      --ember-soft: #fcece6;
+      --amber: #d4831f;
+      --olive: #2f5d3a;
+      --olive-soft: #e6f2e9;
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(31, 25, 22, 0.06);
+      --shadow: 0 10px 28px rgba(31, 25, 22, 0.09);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --font-sans: "Prompt", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Prototype Notice Bar */
+    .proto-bar {
+      background: var(--surface-dark);
+      color: #e9dfd5;
+      font-size: 0.8125rem;
+      padding: 8px var(--space-4);
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .proto-badge {
+      display: inline-block;
+      background: rgba(212, 131, 31, 0.22);
+      color: #ffca7a;
+      border: 1px solid rgba(212, 131, 31, 0.45);
+      border-radius: 999px;
+      padding: 1px 10px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      margin-right: 6px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: var(--space-4);
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--ember), var(--amber));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(196, 69, 28, 0.28);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+      font-weight: 400;
+    }
+
+    .nav-list {
+      display: none;
+      align-items: center;
+      gap: var(--space-1);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-btn {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background: var(--surface-warm);
+    }
+
+    .nav-btn.active {
+      color: var(--ember);
+      background: var(--ember-soft);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: var(--space-4) var(--space-6);
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .mobile-nav-list .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+    }
+
+    @media (min-width: 900px) {
+      .nav-list {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+      .mobile-nav {
+        display: none !important;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible,
+    .nav-btn:focus-visible,
+    .brand-btn:focus-visible,
+    .filter-tab:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--ember);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--ember-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-warm);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.875rem;
+    }
+
+    /* Page Views */
+    .page-view {
+      display: none;
+      animation: fadeView 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeView {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Section (Home) */
+    .hero {
+      position: relative;
+      background: var(--surface-dark);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(22, 16, 13, 0.92) 0%, rgba(22, 16, 13, 0.72) 55%, rgba(22, 16, 13, 0.45) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: var(--space-16) 0;
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ember);
+      margin-bottom: var(--space-3);
+    }
+
+    .hero .eyebrow {
+      color: #ffb067;
+      background: rgba(255, 176, 103, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 176, 103, 0.3);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+      line-height: 1.15;
+      margin: 0 0 var(--space-4);
+    }
+
+    .hero p {
+      font-size: 1.0625rem;
+      color: #eadfd4;
+      margin: 0 0 var(--space-8);
+      max-width: 560px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .hero-highlights {
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .highlight-stat strong {
+      display: block;
+      font-size: 1.125rem;
+      color: #ffffff;
+    }
+
+    .highlight-stat span {
+      font-size: 0.8125rem;
+      color: #d3c5b8;
+    }
+
+    /* Sections */
+    .section {
+      padding: var(--space-16) 0;
+    }
+
+    .section-warm {
+      background: var(--surface-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: var(--space-8);
+    }
+
+    .section-header.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.25;
+      margin: 0 0 var(--space-3);
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Page Banner for Subpages */
+    .page-banner {
+      background: var(--surface-warm);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-12) 0;
+    }
+
+    .page-banner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+      margin: 0 0 var(--space-2);
+      line-height: 1.2;
+    }
+
+    .page-banner p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 1.02rem;
+    }
+
+    /* Story Split Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .split-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: var(--space-12);
+      }
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #e6ddd0;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(29, 22, 19, 0.82);
+      backdrop-filter: blur(6px);
+      color: #f6efe8;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+    }
+
+    .feature-points {
+      display: grid;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .feature-point {
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+      background: var(--surface);
+      padding: var(--space-4);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--ember-soft);
+      color: var(--ember);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .feature-point h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .feature-point p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Card Grids */
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      background: #e8dfd3;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--ember-soft);
+      color: var(--ember);
+    }
+
+    .tag-pill.veg {
+      background: var(--olive-soft);
+      color: var(--olive);
+    }
+
+    .card-body {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-3);
+      margin-bottom: var(--space-2);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--ember);
+      white-space: nowrap;
+    }
+
+    .card-text {
+      margin: 0 0 var(--space-4);
+      color: var(--muted);
+      font-size: 0.925rem;
+      flex: 1;
+    }
+
+    .slot-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: var(--space-3);
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Menu Page */
+    .featured-slice-banner {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--surface-dark);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-12);
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 820px) {
+      .featured-slice-banner {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .featured-slice-copy {
+      padding: var(--space-8);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-slice-copy h2 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      margin: 8px 0 var(--space-3);
+    }
+
+    .featured-slice-copy p {
+      color: #dfd3c7;
+      margin: 0 0 var(--space-6);
+    }
+
+    .featured-slice-img {
+      min-height: 260px;
+      position: relative;
+    }
+
+    .featured-slice-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+    }
+
+    .filter-tab {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+      border-color: #cbbba8;
+    }
+
+    .filter-tab.active {
+      background: var(--ember);
+      color: #ffffff;
+      border-color: var(--ember);
+    }
+
+    .menu-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .menu-item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    /* Schedule Table (Locations) */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    th,
+    td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+
+    th {
+      background: var(--surface-warm);
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fdfaf6;
+    }
+
+    .status-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--olive);
+      background: var(--olive-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-closed {
+      display: inline-flex;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface-warm);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Catering Packages & Forms */
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tier-card.featured {
+      border: 2px solid var(--ember);
+      box-shadow: var(--shadow);
+    }
+
+    .tier-list {
+      padding-left: 18px;
+      margin: var(--space-4) 0 var(--space-6);
+      color: var(--muted);
+      font-size: 0.925rem;
+    }
+
+    .tier-list li {
+      margin-bottom: 6px;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font: inherit;
+      font-size: 0.9375rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .field-error {
+      color: #b42318;
+      font-size: 0.8125rem;
+      display: none;
+    }
+
+    .field.invalid input,
+    .field.invalid select,
+    .field.invalid textarea {
+      border-color: #b42318;
+      background: #fffbfa;
+    }
+
+    .field.invalid .field-error {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      background: var(--olive-soft);
+      border: 1px solid #b7dfc1;
+      color: #1e4628;
+      font-size: 0.925rem;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    .static-note {
+      margin-top: var(--space-3);
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    /* Contact Info Cards */
+    .info-box-list {
+      display: grid;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4) var(--space-6);
+    }
+
+    .info-box h3 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: var(--ember);
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    /* CTA Band */
+    .cta-band {
+      background: var(--surface-dark);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: var(--space-12) var(--space-8);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0;
+    }
+
+    .cta-band p {
+      margin: 0;
+      color: #d7c9bc;
+      max-width: 560px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #171210;
+      color: #d8cbc0;
+      padding: var(--space-12) 0 var(--space-8);
+      margin-top: var(--space-12);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-8);
+      padding-bottom: var(--space-8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-col h4 {
+      color: #ffffff;
+      margin: 0 0 var(--space-3);
+      font-size: 1rem;
+    }
+
+    .footer-col p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #b7a89c;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #cbbba8;
+      font: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .footer-link-btn:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: 0.8125rem;
+      color: #9e8f83;
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <span class="proto-badge">Sample Prototype</span>
+    เว็บไซต์ต้นแบบ Austin Ember Pizza (ครบ 5 หน้า และภาพสต็อก 10 จุดไม่ซ้ำกัน) พร้อมสำหรับนำไปอัปโหลดขึ้น GitHub &amp; Vercel
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" data-nav="home" aria-label="กลับสู่หน้าแรก Austin Ember Pizza">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c.5 3.5 3.5 5.5 3.5 9a3.5 3.5 0 1 1-7 0c0-2 1-3.5 2-5-.5 2 1 3 1.5 3 .5-1.5 0-4.5 0-7z"/>
+            <path d="M5 14a7 7 0 0 0 14 0"/>
+            <path d="M4 19h16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Austin Ember Pizza</span>
+          <span class="brand-sub">Oak-Fired Pizza Truck • Austin, TX</span>
+        </span>
+      </button>
+
+      <nav aria-label="เมนูหลักของเว็บไซต์">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-btn active" data-nav="home">หน้าแรก</button></li>
+          <li><button type="button" class="nav-btn" data-nav="menu">เมนูพิซซ่า</button></li>
+          <li><button type="button" class="nav-btn" data-nav="locations">พิกัดรถฟู้ดทรัค</button></li>
+          <li><button type="button" class="nav-btn" data-nav="catering">บริการจัดเลี้ยง</button></li>
+          <li><button type="button" class="nav-btn" data-nav="contact">ติดต่อเรา</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-nav="contact">สั่งล่วงหน้า / รับหน้ารถ</button>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="เปิดเมนูนำทาง">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <ul class="mobile-nav-list">
+        <li><button type="button" class="nav-btn active" data-nav="home">หน้าแรก (Home)</button></li>
+        <li><button type="button" class="nav-btn" data-nav="menu">เมนูพิซซ่า (Menu)</button></li>
+        <li><button type="button" class="nav-btn" data-nav="locations">พิกัดรถฟู้ดทรัค (Locations)</button></li>
+        <li><button type="button" class="nav-btn" data-nav="catering">บริการจัดเลี้ยง (Catering)</button></li>
+        <li><button type="button" class="nav-btn" data-nav="contact">ติดต่อเรา (Contact)</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- ==================== PAGE 1: HOME (5 Photo Slots) ==================== -->
+    <section class="page-view active" id="view-home" aria-labelledby="homeHeroHeading">
+      <!-- Photo Slot 1: hero-truck-night.jpg -->
+      <div class="hero">
+        <div class="hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1555658636-6e4a36218be7?auto=format&fit=crop&w=1600&q=80"
+            alt="บรรยากาศร้านพิซซ่าฟู้ดทรัคยามค่ำท่ามกลางแสงไฟอบอุ่นริมถนน"
+            data-slot="hero-truck-night.jpg"
+          >
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+          <div class="hero-content">
+            <span class="eyebrow">Post-Oak Wood-Fired • Austin, Texas</span>
+            <h1 id="homeHeroHeading">พิซซ่าเตาฟืนไม้โอ๊ค อบสดถาดต่อถาดใต้แสงไฟยามค่ำ</h1>
+            <p>
+              แป้งซาวร์โดว์หมักธรรมชาติ 48 ชั่วโมง รีดสดด้วยมือ แล้วอบในเตาฟืนไม้โพสต์โอ๊คความร้อนสูง 900°F จนขอบพองกรอบหอมกลิ่นควันไม้แท้เสิร์ฟร้อนจากหน้ารถฟู้ดทรัคของเรา
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary" data-nav="menu">ดูเมนูพิซซ่าทั้งหมด</button>
+              <button type="button" class="btn btn-light" data-nav="locations">เช็กจุดจอดรถวันนี้</button>
+            </div>
+            <div class="hero-highlights">
+              <div class="highlight-stat">
+                <strong>48 ชั่วโมง</strong>
+                <span>หมักแป้งโดว์ธรรมชาติ</span>
+              </div>
+              <div class="highlight-stat">
+                <strong>90 วินาที</strong>
+                <span>อบสดในเตาฟืนไม้โอ๊ค</span>
+              </div>
+              <div class="highlight-stat">
+                <strong>อังคาร – อาทิตย์</strong>
+                <span>จอดประจำย่าน South Congress &amp; ลานเบียร์</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Slot 2: oak-fire-oven.jpg -->
+      <div class="section">
+        <div class="container split-grid">
+          <div class="photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=1200&q=80"
+              alt="การนวดและเตรียมแป้งโดว์พิซซ่าทำมือสำหรับเข้าเตาอบไม้โอ๊ค"
+              data-slot="oak-fire-oven.jpg"
+            >
+            <div class="photo-caption">
+              <span>เตาฟืนไม้โอ๊คและแป้งโดว์ทำมือสดใหม่ทุกวัน</span>
+              <span>oak-fire-oven.jpg</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow">หัวใจของความอร่อย</span>
+            <h2 class="section-title">ไฟจากไม้โอ๊คเท็กซัส ผสานศาสตร์แป้งซาวร์โดว์อิตาเลียน</h2>
+            <p class="section-desc">
+              เราคัดไม้โอ๊คแห้งตามธรรมชาติของเมืองออสตินมาเป็นเชื้อเพลิงหลัก ให้เปลวไฟสม่ำเสมอและกลิ่นรมควันบางๆ ที่เข้ากับทั้งชีสมอซซาเรลล่าสดและเนื้อรมควันสไตล์เท็กซัสได้อย่างลงตัว
+            </p>
+            <div class="feature-points">
+              <div class="feature-point">
+                <div class="feature-icon" aria-hidden="true">01</div>
+                <div>
+                  <h3>แป้งโดว์หมักเย็น 48 ชั่วโมง</h3>
+                  <p>เนื้อแป้งเบา ย่อยง่าย ขอบพองฟูมีลายเสือจากความร้อนเตาถ่านแต่ฐานยังบางกรอบ</p>
+                </div>
+              </div>
+              <div class="feature-point">
+                <div class="feature-icon" aria-hidden="true">02</div>
+                <div>
+                  <h3>วัตถุดิบท้องถิ่นคัดพิเศษ</h3>
+                  <p>ซอสมะเขือเทศซานมาร์ซาโนบดมือ พริกฮาลาเปญโญสด และเนื้อบริสเก็ตรมควัน 12 ชั่วโมง</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Slots 3, 4, 5: Featured Best-Sellers -->
+      <div class="section section-warm">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">เมนูยอดนิยมประจำรถ</span>
+            <h2 class="section-title">3 ถาดขายดีที่ลูกค้าสั่งซ้ำมากที่สุด</h2>
+            <p class="section-desc">อบสดใหม่ทุกออร์เดอร์ ขนาดถาดมาตรฐาน 12 นิ้ว (ตัด 6 ชิ้น) ราคาจำลองสำหรับเว็บไซต์ต้นแบบ</p>
+          </div>
+
+          <div class="cards-grid-3">
+            <!-- Photo Slot 3: pepperoni-closeup.jpg -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80"
+                  alt="ภาพระยะใกล้พิซซ่าหน้าเพปเปอโรนีพริกฮาลาเปญโญอบใหม่วางบนโต๊ะไม้"
+                  data-slot="pepperoni-closeup.jpg"
+                >
+              </div>
+              <div class="card-body">
+                <div style="margin-bottom: 10px;">
+                  <span class="tag-pill">ขายดีอันดับ 1</span>
+                </div>
+                <div class="card-top-row">
+                  <h3 class="card-title">เพปเปอโรนีพริกฮาลาเปญโญ (Jalapeño Pepperoni)</h3>
+                  <span class="price-tag">$17</span>
+                </div>
+                <p class="card-text">
+                  เพปเปอโรนีขอบกรอบถ้วยเล็ก มอซซาเรลล่าชีส ซอสมะเขือเทศเคี่ยวสมุนไพร ตัดรสเผ็ดสดชื่นด้วยพริกฮาลาเปญโญสไลซ์บาง
+                </p>
+                <div class="slot-meta">
+                  <span>ขนาดถาด 12 นิ้ว</span>
+                  <span>pepperoni-closeup.jpg</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo Slot 4: brisket-pie.jpg -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80"
+                  alt="พิซซ่าเตาถ่านหน้าเนื้อบริสเก็ตรมควันขอบแป้งฟูกรอบกำลังดี"
+                  data-slot="brisket-pie.jpg"
+                >
+              </div>
+              <div class="card-body">
+                <div style="margin-bottom: 10px;">
+                  <span class="tag-pill">ซิกเนเจอร์เท็กซัส</span>
+                </div>
+                <div class="card-top-row">
+                  <h3 class="card-title">บริสเก็ตเนื้อรมควัน (Smoked Brisket Pie)</h3>
+                  <span class="price-tag">$19</span>
+                </div>
+                <p class="card-text">
+                  เนื้อเสือร้องไห้รมควันไม้โอ๊ค 12 ชั่วโมง ชีสเชดดาร์บ่มและมอซซาเรลล่า หอมแดงดอง และซอสเอมเบอร์บาร์บีคิวสูตรเฉพาะของร้าน
+                </p>
+                <div class="slot-meta">
+                  <span>ขนาดถาด 12 นิ้ว</span>
+                  <span>brisket-pie.jpg</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo Slot 5: margherita-board.jpg -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1000&q=80"
+                  alt="พิซซ่ามาร์เกริต้าซอสมะเขือเทศย่างและใบโหระพาสดบนถาดไม้"
+                  data-slot="margherita-board.jpg"
+                >
+              </div>
+              <div class="card-body">
+                <div style="margin-bottom: 10px;">
+                  <span class="tag-pill veg">มังสวิรัติ (Vegetarian)</span>
+                </div>
+                <div class="card-top-row">
+                  <h3 class="card-title">มาร์เกริต้าโหระพาสด (Classic Margherita)</h3>
+                  <span class="price-tag">$15</span>
+                </div>
+                <p class="card-text">
+                  ซอสมะเขือเทศย่างไฟ มอซซาเรลล่าสดก้อนฉีกมือ ใบโหระพาอิตาเลียนสด เหยาะน้ำมันมะกอกสกัดเย็นและเกลือทะเลก่อนเสิร์ฟ
+                </p>
+                <div class="slot-meta">
+                  <span>ขนาดถาด 12 นิ้ว</span>
+                  <span>margherita-board.jpg</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div style="text-align: center; margin-top: var(--space-8);">
+            <button type="button" class="btn btn-secondary" data-nav="menu">เปิดดูเมนูและเครื่องดื่มทั้งหมด →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="cta-band">
+            <h2>อยากยกเตาฟืนร้อนๆ ไปเสิร์ฟถึงงานเลี้ยงของคุณไหม?</h2>
+            <p>รับออกงานปาร์ตี้ส่วนตัว งานออฟฟิศ และงานแต่งงานในเขตเมืองออสติน อบสดหน้ารถเสิร์ฟต่อเนื่องตลอดงาน</p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary" data-nav="catering">ดูแพ็กเกจจัดเลี้ยง</button>
+              <button type="button" class="btn btn-light" data-nav="locations">ดูตารางจอดประจำสัปดาห์</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: MENU (1 Photo Slot: hot-honey-slice.jpg) ==================== -->
+    <section class="page-view" id="view-menu" aria-labelledby="menuPageHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">Oak-Fired Menu • Sample Menu Data</span>
+          <h1 id="menuPageHeading">เมนูพิซซ่าเตาฟืนและเครื่องดื่ม</h1>
+          <p>ทุกถาดปั้นแป้งสดเมื่อสั่ง อบด้วยฟืนไม้โอ๊คแท้ (ข้อมูลเมนูและราคาด้านล่างเป็นข้อมูลตัวอย่างสำหรับเว็บไซต์ต้นแบบ)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <!-- Photo Slot 6: hot-honey-slice.jpg -->
+          <div class="featured-slice-banner">
+            <div class="featured-slice-copy">
+              <span class="eyebrow" style="color: #ffb067;">เมนูพิเศษประจำฤดูกาล</span>
+              <h2>พิซซ่าราดน้ำผึ้งพริก (Hot Honey Soppressata)</h2>
+              <p>
+                ความเผ็ดหวานสุดลงตัวของซาลามีอิตาเลียนอบกรอบ ชีสริคอตต้าเนื้อเนียน และน้ำผึ้งป่าหมักพริกชี้ฟ้าคั่วหอม ราดฉ่ำบนขอบแป้งร้อนๆ ทันทีที่ออกจากเตา
+              </p>
+              <div>
+                <span class="price-tag" style="color: #ffb067; font-size: 1.25rem;">$18 / ถาด 12 นิ้ว • $5.50 / ชิ้นสไลซ์ช่วงค่ำ</span>
+              </div>
+              <div style="margin-top: 12px; font-size: 0.75rem; color: #b7a89c;">
+                ตำแหน่งภาพ: hot-honey-slice.jpg
+              </div>
+            </div>
+            <div class="featured-slice-img">
+              <img
+                src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1200&q=80"
+                alt="ชิ้นพิซซ่าราดน้ำผึ้งพริกอบสดใหม่ชีสเยิ้มพร้อมเสิร์ฟร้อนๆ จากถาด"
+                data-slot="hot-honey-slice.jpg"
+              >
+            </div>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="กรองหมวดหมู่เมนู">
+            <button type="button" class="filter-tab active" data-category="all">ทั้งหมด</button>
+            <button type="button" class="filter-tab" data-category="pies">พิซซ่าถาด 12 นิ้ว</button>
+            <button type="button" class="filter-tab" data-category="sides">ของทานเล่น &amp; ดิปซอส</button>
+            <button type="button" class="filter-tab" data-category="drinks">เครื่องดื่มเย็น</button>
+          </div>
+
+          <div class="menu-list-grid" id="menuItemsContainer">
+            <article class="menu-item-card" data-cat="pies">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">Hot Honey Soppressata</h3>
+                  <span class="price-tag">$18</span>
+                </div>
+                <p class="card-text">ซอสมะเขือเทศ ซาลามีอิตาเลียน มอซซาเรลล่า ริคอตต้าสด และน้ำผึ้งพริกโฮมเมด</p>
+              </div>
+              <div><span class="tag-pill">แนะนำต้องลอง</span></div>
+            </article>
+
+            <article class="menu-item-card" data-cat="pies">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">Jalapeño Pepperoni</h3>
+                  <span class="price-tag">$17</span>
+                </div>
+                <p class="card-text">เพปเปอโรนีอบกรอบ มอซซาเรลล่า ออริกาโนแห้ง และพริกฮาลาเปญโญสดหั่นแว่น</p>
+              </div>
+              <div><span class="tag-pill">ขายดีอันดับ 1</span></div>
+            </article>
+
+            <article class="menu-item-card" data-cat="pies">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">Smoked Texas Brisket</h3>
+                  <span class="price-tag">$19</span>
+                </div>
+                <p class="card-text">เนื้อบริสเก็ตรมควันไม้โอ๊ค ชีสเชดดาร์และมอซซาเรลล่า หอมแดงดอง และซอสบาร์บีคิว</p>
+              </div>
+              <div><span class="tag-pill">ซิกเนเจอร์เท็กซัส</span></div>
+            </article>
+
+            <article class="menu-item-card" data-cat="pies">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">Classic Oak-Fire Margherita</h3>
+                  <span class="price-tag">$15</span>
+                </div>
+                <p class="card-text">ซอสมะเขือเทศซานมาร์ซาโน มอซซาเรลล่าสด ใบโหระพาสด และน้ำมันมะกอกสกัดเย็น</p>
+              </div>
+              <div><span class="tag-pill veg">มังสวิรัติ</span></div>
+            </article>
+
+            <article class="menu-item-card" data-cat="pies">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">Roasted Mushroom &amp; Truffle Garlic</h3>
+                  <span class="price-tag">$18</span>
+                </div>
+                <p class="card-text">เบสครีมกระเทียมย่าง เห็ดพอร์โทเบลโลและชิเมจิอบเตาฟืน ชีสพาร์เมซาน และใบไทม์สด</p>
+              </div>
+              <div><span class="tag-pill veg">มังสวิรัติ</span></div>
+            </article>
+
+            <article class="menu-item-card" data-cat="sides">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">Wood-Fired Garlic Knots</h3>
+                  <span class="price-tag">$7</span>
+                </div>
+                <p class="card-text">ขนมปังโดว์ม้วนอบเนยกระเทียมสมุนไพร โรยพาร์เมซาน เสิร์ฟคู่ซอสมารินาราอุ่นๆ (5 ชิ้น)</p>
+              </div>
+              <div><span class="tag-pill veg">อบสดจากเตา</span></div>
+            </article>
+
+            <article class="menu-item-card" data-cat="sides">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">ซอสดิปขอบแป้ง (Crust Dips)</h3>
+                  <span class="price-tag">$2.50</span>
+                </div>
+                <p class="card-text">เลือกได้ระหว่าง Jalapeño Ranch, น้ำผึ้งพริก Hot Honey หรือ Roasted Garlic Aioli</p>
+              </div>
+              <div><span class="tag-pill">เพิ่มความฟิน</span></div>
+            </article>
+
+            <article class="menu-item-card" data-cat="drinks">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">Texas Ruby Red Sparkling</h3>
+                  <span class="price-tag">$4</span>
+                </div>
+                <p class="card-text">โซดาเกรปฟรุตสีทับทิมแท้จากเท็กซัส เย็นซ่าตัดเลี่ยนเข้ากับพิซซ่าเตาถ่าน</p>
+              </div>
+              <div><span class="tag-pill veg">ไร้แอลกอฮอล์</span></div>
+            </article>
+
+            <article class="menu-item-card" data-cat="drinks">
+              <div>
+                <div class="card-top-row">
+                  <h3 class="card-title">Mexican Cola (ขวดแก้วน้ำตาลอ้อย)</h3>
+                  <span class="price-tag">$4</span>
+                </div>
+                <p class="card-text">โคล่าขวดแก้วแช่ถังน้ำแข็งเย็นจัด หวานหอมจากน้ำตาลอ้อยธรรมชาติ</p>
+              </div>
+              <div><span class="tag-pill veg">เครื่องดื่มยอดฮิต</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: LOCATIONS (2 Photo Slots) ==================== -->
+    <section class="page-view" id="view-locations" aria-labelledby="locationsPageHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">Truck Schedule &amp; Stops • Sample Schedule</span>
+          <h1 id="locationsPageHeading">พิกัดจุดจอดรถฟู้ดทรัคประจำสัปดาห์</h1>
+          <p>ตามไปชิมพิซซ่าร้อนๆ จากหน้ารถ Austin Ember Pizza ได้ทั้ง 2 จุดจอดหลักในเมืองออสติน (ตารางจำลองสำหรับเว็บไซต์ต้นแบบ)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="cards-grid-2" style="margin-bottom: var(--space-12);">
+            <!-- Photo Slot 7: south-congress-lot.jpg -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=80"
+                  alt="บรรยากาศมื้อพิซซ่ายามค่ำในลานจอดฟู้ดทรัคกลางแจ้งย่านเซาท์คองเกรส"
+                  data-slot="south-congress-lot.jpg"
+                >
+              </div>
+              <div class="card-body">
+                <div style="margin-bottom: 8px;"><span class="tag-pill">อังคาร – พฤหัสบดี</span></div>
+                <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 8px;">จุดจอดย่านเซาท์คองเกรส (South Congress Food Park)</h2>
+                <p class="card-text">
+                  ลานฟู้ดทรัคใต้ร่มไม้และไฟประดับริมถนน South Congress Ave มีโต๊ะไม้นั่งทานกลางแจ้ง ดนตรีอะคูสติกช่วงหัวค่ำ และที่จอดรถสะดวกสบาย
+                </p>
+                <div class="slot-meta">
+                  <span>1700 S Congress Ave, Austin, TX (ข้อมูลจำลอง)</span>
+                  <span>south-congress-lot.jpg</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo Slot 8: brewery-patio-stop.jpg -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1565364909484-74ef98a238bf?auto=format&fit=crop&w=1000&q=80"
+                  alt="พิซซ่าเตาถ่านเสิร์ฟคู่เครื่องดื่มเย็นๆ บนโต๊ะลานกลางแจ้ง"
+                  data-slot="brewery-patio-stop.jpg"
+                >
+              </div>
+              <div class="card-body">
+                <div style="margin-bottom: 8px;"><span class="tag-pill">ศุกร์ – อาทิตย์</span></div>
+                <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 8px;">จุดจอดลานเครื่องดื่ม (Eastside Taproom Patio)</h2>
+                <p class="card-text">
+                  จอดติดกับลานระเบียงกลางแจ้งฝั่ง East Austin เหมาะสำหรับสั่งพิซซ่าอบใหม่ไปทานคู่กับเครื่องดื่มเย็นๆ กับกลุ่มเพื่อนในช่วงสุดสัปดาห์
+                </p>
+                <div class="slot-meta">
+                  <span>2400 E 6th St, Austin, TX (ข้อมูลจำลอง)</span>
+                  <span>brewery-patio-stop.jpg</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">ตารางเวลาเปิดเตาประจำสัปดาห์</h2>
+            <p class="section-desc">เปิดรับออร์เดอร์จนกว่าแป้งโดว์ประจำวันจะหมด แนะนำให้สั่งจองล่วงหน้าในคืนวันศุกร์และเสาร์</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>วัน</th>
+                  <th>สถานที่จอดรถ</th>
+                  <th>เวลาเปิด – ปิดเตา</th>
+                  <th>สถานะการให้บริการ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>วันจันทร์</strong></td>
+                  <td>พักเตาและหมักแป้งโดว์รอบใหม่</td>
+                  <td>ปิดทำการ</td>
+                  <td><span class="status-closed">หยุดประจำสัปดาห์</span></td>
+                </tr>
+                <tr>
+                  <td><strong>วันอังคาร – พุธ</strong></td>
+                  <td>South Congress Food Park</td>
+                  <td>17:00 – 21:30 น.</td>
+                  <td><span class="status-open">เปิดตามปกติ</span></td>
+                </tr>
+                <tr>
+                  <td><strong>วันพฤหัสบดี</strong></td>
+                  <td>South Congress Food Park</td>
+                  <td>17:00 – 22:00 น.</td>
+                  <td><span class="status-open">เปิดตามปกติ</span></td>
+                </tr>
+                <tr>
+                  <td><strong>วันศุกร์ – เสาร์</strong></td>
+                  <td>Eastside Taproom Patio</td>
+                  <td>16:00 – 23:00 น.</td>
+                  <td><span class="status-open">รอบค่ำสุดสัปดาห์</span></td>
+                </tr>
+                <tr>
+                  <td><strong>วันอาทิตย์</strong></td>
+                  <td>Eastside Taproom Patio</td>
+                  <td>15:00 – 20:30 น.</td>
+                  <td><span class="status-open">เปิดรอบบ่าย–ค่ำ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CATERING (1 Photo Slot: catering-party-setup.jpg) ==================== -->
+    <section class="page-view" id="view-catering" aria-labelledby="cateringPageHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">Private Events &amp; Wood-Fired Catering</span>
+          <h1 id="cateringPageHeading">บริการเหมาคันฟู้ดทรัคและจัดเลี้ยงนอกสถานที่</h1>
+          <p>เปลี่ยนงานเลี้ยงของคุณให้พิเศษด้วยกลิ่นหอมของพิซซ่าเตาฟืนอบสดเสิร์ฟร้อนแบบบุฟเฟต์ต่อเนื่องถึงหน้างาน</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <!-- Photo Slot 9: catering-party-setup.jpg -->
+          <div class="split-grid" style="margin-bottom: var(--space-12);">
+            <div class="photo-frame">
+              <img
+                src="https://images.unsplash.com/photo-1571407970349-bc81e7e96a47?auto=format&fit=crop&w=1200&q=80"
+                alt="โต๊ะจัดเลี้ยงเรียงรายด้วยพิซซ่าอบสดหลายถาดสำหรับงานสังสรรค์"
+                data-slot="catering-party-setup.jpg"
+              >
+              <div class="photo-caption">
+                <span>จัดเสิร์ฟต่อเนื่องสำหรับงานเลี้ยง 25 – 120 ท่าน</span>
+                <span>catering-party-setup.jpg</span>
+              </div>
+            </div>
+            <div>
+              <span class="eyebrow">ครบจบไม่ต้องล้างจานเอง</span>
+              <h2 class="section-title">อบสดทุกถาดหน้างาน พร้อมทีมเชฟดูแลตลอด 2 ชั่วโมงเต็ม</h2>
+              <p class="section-desc">
+                ไม่ว่าจะเป็นงานเลี้ยงบริษัท ปาร์ตี้วันเกิดหลังบ้าน หรืองานแต่งงานแบบเอ้าท์ดอร์ เราขับรถเตาฟืนไปจอดถึงที่ จัดโต๊ะวางพิซซ่าหมุนเวียนร้อนๆ ให้แขกหยิบทานได้หลากหลายหน้าโดยไม่ต้องรอนาน
+              </p>
+              <div class="feature-points">
+                <div class="feature-point">
+                  <div class="feature-icon" aria-hidden="true">✓</div>
+                  <div>
+                    <h3>เลือกเมนูพิซซ่าได้สูงสุด 4 หน้า</h3>
+                    <p>รองรับทั้งหน้าเนื้อรมควัน เพปเปอโรนี และหน้ามังสวิรัติสำหรับแขกทุกกลุ่ม</p>
+                  </div>
+                </div>
+                <div class="feature-point">
+                  <div class="feature-icon" aria-hidden="true">✓</div>
+                  <div>
+                    <h3>รวมจานกระดาษรักษ์โลก ซอสดิป และเครื่องดื่ม</h3>
+                    <p>ติดตั้งพร้อมบริการภายใน 45 นาทีก่อนเริ่มงาน ขอเพียงมีพื้นที่จอดรถขนาด 2 ช่องจอด</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header center">
+            <h2 class="section-title">แพ็กเกจจัดเลี้ยงยอดนิยม (ราคาจำลองต้นแบบ)</h2>
+            <p class="section-desc">ประเมินตามจำนวนแขกและระยะเวลาให้บริการในเขตเมืองออสติน</p>
+          </div>
+
+          <div class="cards-grid-3" style="margin-bottom: var(--space-12);">
+            <div class="tier-card">
+              <div>
+                <span class="tag-pill">Drop-Off Party Box</span>
+                <h3 style="margin: 12px 0 4px;">ชุดส่งถึงที่พร้อมทาน</h3>
+                <div class="price-tag" style="font-size: 1.4rem;">เริ่มต้น $240</div>
+                <ul class="tier-list">
+                  <li>เหมาะสำหรับ 15 – 25 ท่าน</li>
+                  <li>พิซซ่าเตาฟืน 12 นิ้ว จำนวน 12 ถาด</li>
+                  <li>ขนมปัง Garlic Knots 3 ถาดใหญ่</li>
+                  <li>ซอสดิปโฮมเมด 4 กระปุก</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-secondary" data-select-pkg="ชุดส่งถึงที่พร้อมทาน (Drop-Off 15-25 ท่าน)">เลือกสอบถามแพ็กเกจนี้</button>
+            </div>
+
+            <div class="tier-card featured">
+              <div>
+                <span class="tag-pill">นิยมที่สุด • เหมาคันฟู้ดทรัค</span>
+                <h3 style="margin: 12px 0 4px;">Backyard &amp; Office Truck</h3>
+                <div class="price-tag" style="font-size: 1.4rem;">เริ่มต้น $850</div>
+                <ul class="tier-list">
+                  <li>สำหรับแขก 30 – 60 ท่าน</li>
+                  <li>รถฟู้ดทรัคจอดอบสดหน้างานนาน 2 ชั่วโมง</li>
+                  <li>เลือกเมนูพิซซ่าซิกเนเจอร์ได้ 4 หน้า</li>
+                  <li>รวมสลัดผักสด ซอสดิป และน้ำอัดลมเย็น</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary" data-select-pkg="เหมาคัน Backyard & Office Truck (30-60 ท่าน)">เลือกสอบถามแพ็กเกจนี้</button>
+            </div>
+
+            <div class="tier-card">
+              <div>
+                <span class="tag-pill">งานแต่งงาน &amp; อีเวนต์ใหญ่</span>
+                <h3 style="margin: 12px 0 4px;">Grand Ember Celebration</h3>
+                <div class="price-tag" style="font-size: 1.4rem;">เริ่มต้น $1,450</div>
+                <ul class="tier-list">
+                  <li>สำหรับแขก 65 – 120 ท่าน</li>
+                  <li>บริการอบสดต่อเนื่อง 3 ชั่วโมงเต็ม</li>
+                  <li>สร้างสรรค์เมนูพิเศษประจำงานได้ 1 หน้า</li>
+                  <li>ทีมพนักงานดูแลซุ้มบุฟเฟต์และเครื่องดื่มครบชุด</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-secondary" data-select-pkg="งานอีเวนต์ใหญ่ Grand Ember (65-120 ท่าน)">เลือกสอบถามแพ็กเกจนี้</button>
+            </div>
+          </div>
+
+          <div class="form-card" id="cateringFormBox">
+            <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 6px;">แบบฟอร์มเช็กคิวว่างและขอใบเสนอราคาจัดเลี้ยง</h2>
+            <p class="section-desc" style="margin-bottom: var(--space-6);">กรอกรายละเอียดงานเบื้องต้นเพื่อทดลองระบบแบบฟอร์มบนหน้าเว็บต้นแบบ</p>
+
+            <form id="cateringForm" novalidate>
+              <div class="form-grid two-col">
+                <div class="field">
+                  <label for="catName">ชื่อผู้ติดต่อ *</label>
+                  <input type="text" id="catName" name="catName" placeholder="เช่น คุณนที / Alex Morgan" required>
+                  <span class="field-error">กรุณากรอกชื่อผู้ติดต่อ</span>
+                </div>
+                <div class="field">
+                  <label for="catEmail">อีเมลหรือเบอร์โทรศัพท์ *</label>
+                  <input type="text" id="catEmail" name="catEmail" placeholder="name@example.com หรือเบอร์โทร" required>
+                  <span class="field-error">กรุณากรอกอีเมลหรือเบอร์โทรติดต่อกลับ</span>
+                </div>
+                <div class="field">
+                  <label for="catDate">วันที่จัดงานโดยประมาณ *</label>
+                  <input type="date" id="catDate" name="catDate" required>
+                  <span class="field-error">กรุณาเลือกวันที่จัดงาน</span>
+                </div>
+                <div class="field">
+                  <label for="catPkg">แพ็กเกจที่สนใจ</label>
+                  <select id="catPkg" name="catPkg">
+                    <option value="เหมาคัน Backyard & Office Truck (30-60 ท่าน)">เหมาคัน Backyard &amp; Office Truck (30-60 ท่าน)</option>
+                    <option value="ชุดส่งถึงที่พร้อมทาน (Drop-Off 15-25 ท่าน)">ชุดส่งถึงที่พร้อมทาน (Drop-Off 15-25 ท่าน)</option>
+                    <option value="งานอีเวนต์ใหญ่ Grand Ember (65-120 ท่าน)">งานอีเวนต์ใหญ่ Grand Ember (65-120 ท่าน)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field" style="margin-top: var(--space-4);">
+                <label for="catNotes">สถานที่จัดงานและรายละเอียดเพิ่มเติม</label>
+                <textarea id="catNotes" name="catNotes" placeholder="ระบุย่านสถานที่จัดงาน จำนวนแขกคร่าวๆ หรือข้อจำกัดด้านอาหาร..."></textarea>
+              </div>
+              <div style="margin-top: var(--space-6);">
+                <button type="submit" class="btn btn-primary">ส่งข้อมูลเช็กคิวจัดเลี้ยง</button>
+              </div>
+              <div class="form-success" id="cateringSuccess" role="status" aria-live="polite"></div>
+              <p class="static-note">หมายเหตุสำหรับเว็บไซต์ Static บน Vercel: แบบฟอร์มนี้จำลองการแสดงผลยืนยันบนหน้าเว็บ (Client-side Demo)</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: CONTACT (1 Photo Slot: window-order-pickup.jpg) ==================== -->
+    <section class="page-view" id="view-contact" aria-labelledby="contactPageHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">Order Pickup &amp; Contact</span>
+          <h1 id="contactPageHeading">ติดต่อเราและสั่งพิซซ่ารับหน้ารถ</h1>
+          <p>แวะสั่งที่ช่องหน้าต่างรับออร์เดอร์หน้ารถ หรือฝากข้อความสอบถามข้อมูลเพิ่มเติมได้ทุกวัน</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container split-grid">
+          <div>
+            <!-- Photo Slot 10: window-order-pickup.jpg -->
+            <div class="photo-frame">
+              <img
+                src="https://images.unsplash.com/photo-1544029048-b78834e2c277?auto=format&fit=crop&w=1200&q=80"
+                alt="ช่องหน้าต่างหน้าร้านสำหรับสั่งพิซซ่าและรับออร์เดอร์ร้อนๆ"
+                data-slot="window-order-pickup.jpg"
+              >
+              <div class="photo-caption">
+                <span>ช่องรับออร์เดอร์ด่วนหน้ารถ Austin Ember</span>
+                <span>window-order-pickup.jpg</span>
+              </div>
+            </div>
+
+            <div class="info-box-list">
+              <div class="info-box">
+                <h3>การสั่งล่วงหน้าและรับหน้ารถ (Window Pickup)</h3>
+                <p>ใช้เวลาอบพิซซ่าเฉลี่ย 10 – 15 นาทีต่อออร์เดอร์ เมื่อถึงคิวจะมีข้อความแจ้งให้รับถาดร้อนๆ ที่ช่องหน้าต่างฝั่งขวาของรถได้ทันที</p>
+              </div>
+              <div class="info-box">
+                <h3>ข้อมูลติดต่อจำลอง (Sample Contact Info)</h3>
+                <p>โทรศัพท์หน้ารถ: (512) 555-0194 • อีเมล: hello@austinemberpizza.example</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 6px;">ส่งข้อความหรือแจ้งสั่งจองถาดล่วงหน้า</h2>
+            <p class="section-desc" style="margin-bottom: var(--space-6);">ระบุเมนูหรือคำถามที่ต้องการ ทีมงานพร้อมดูแลคุณที่จุดจอดรถ</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="conName">ชื่อของคุณ *</label>
+                  <input type="text" id="conName" name="conName" placeholder="กรอกชื่อสำหรับเรียกคิวรับพิซซ่า" required>
+                  <span class="field-error">กรุณากรอกชื่อของคุณ</span>
+                </div>
+                <div class="field">
+                  <label for="conContact">เบอร์โทรศัพท์หรืออีเมล *</label>
+                  <input type="text" id="conContact" name="conContact" placeholder="สำหรับแจ้งเตือนเมื่อพิซซ่าอบเสร็จ" required>
+                  <span class="field-error">กรุณากรอกช่องทางติดต่อกลับ</span>
+                </div>
+                <div class="field">
+                  <label for="conTopic">หัวข้อที่ติดต่อ</label>
+                  <select id="conTopic" name="conTopic">
+                    <option value="สั่งจองพิซซ่ารับหน้ารถ">สั่งจองพิซซ่ารับหน้ารถ (Pre-Order Pickup)</option>
+                    <option value="สอบถามจุดจอดรถและเมนูประจำวัน">สอบถามจุดจอดรถและเมนูประจำวัน</option>
+                    <option value="ข้อเสนอแนะและเรื่องทั่วไป">ข้อเสนอแนะและเรื่องทั่วไป</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="conMessage">รายละเอียดเมนูหรือข้อความ *</label>
+                  <textarea id="conMessage" name="conMessage" placeholder="เช่น Jalapeño Pepperoni 1 ถาด, Classic Margherita 1 ถาด รับเวลา 18:30 น. ที่จุดจอด South Congress" required></textarea>
+                  <span class="field-error">กรุณากรอกข้อความหรือรายการที่ต้องการ</span>
+                </div>
+              </div>
+              <div style="margin-top: var(--space-6);">
+                <button type="submit" class="btn btn-primary">ส่งข้อความถึงหน้ารถ</button>
+              </div>
+              <div class="form-success" id="contactSuccess" role="status" aria-live="polite"></div>
+              <p class="static-note">หมายเหตุ: ระบบจำลองการตอบกลับในหน้าเว็บสำหรับโปรเจกต์ Static HTML บน GitHub &amp; Vercel</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Austin Ember Pizza</h4>
+          <p>พิซซ่าฟู้ดทรัคเตาฟืนไม้โพสต์โอ๊ค ปั้นสดอบร้อนสไตล์เท็กซัส-เนโปลีตานา ประจำเมืองออสติน</p>
+        </div>
+        <div class="footer-col">
+          <h4>แผนผังเว็บไซต์ทั้ง 5 หน้า</h4>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-nav="home">หน้าแรก (Home)</button></li>
+            <li><button type="button" class="footer-link-btn" data-nav="menu">เมนูพิซซ่า (Menu)</button></li>
+            <li><button type="button" class="footer-link-btn" data-nav="locations">พิกัดรถฟู้ดทรัค (Locations)</button></li>
+            <li><button type="button" class="footer-link-btn" data-nav="catering">บริการจัดเลี้ยง (Catering)</button></li>
+            <li><button type="button" class="footer-link-btn" data-nav="contact">ติดต่อเรา (Contact)</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>เครดิตชุดภาพสต็อกฟรี (10 จุดไม่ซ้ำกัน)</h4>
+          <p>ภาพประกอบทั้งหมดมาจากคลังภาพฟรี Unsplash สำหรับใช้เป็นต้นแบบฝึกนำเว็บขึ้น GitHub &amp; Vercel และต่อยอดใน WordPress + Elementor</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Austin Ember Pizza Prototype — เว็บไซต์ตัวอย่างเพื่อการเรียนรู้ (Sample Data)</span>
+        <span>รองรับการเปิดใช้งานแบบ Static HTML บน GitHub &amp; Vercel</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const validPages = ['home', 'menu', 'locations', 'catering', 'contact'];
+      const views = {
+        home: document.getElementById('view-home'),
+        menu: document.getElementById('view-menu'),
+        locations: document.getElementById('view-locations'),
+        catering: document.getElementById('view-catering'),
+        contact: document.getElementById('view-contact')
+      };
+
+      const navButtons = document.querySelectorAll('[data-nav]');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+
+      function switchPage(pageId, updateHash) {
+        const target = validPages.includes(pageId) ? pageId : 'home';
+
+        validPages.forEach(function (key) {
+          if (views[key]) {
+            views[key].classList.toggle('active', key === target);
+          }
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === target);
+        });
+
+        if (mobileNav && mobileNav.classList.contains('open')) {
+          mobileNav.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (updateHash) {
+          try {
+            history.replaceState(null, '', '#' + target);
+          } catch (e) {
+            // Ignore history restrictions in sandboxed environments
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dest = btn.getAttribute('data-nav');
+          switchPage(dest, true);
+        });
+      });
+
+      if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = mobileNav.classList.toggle('open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Sync initial hash if present
+      const initialHash = (window.location.hash || '').replace('#', '').trim();
+      if (validPages.includes(initialHash)) {
+        switchPage(initialHash, false);
+      }
+
+      window.addEventListener('hashchange', function () {
+        const nextHash = (window.location.hash || '').replace('#', '').trim();
+        if (validPages.includes(nextHash)) {
+          switchPage(nextHash, false);
+        }
+      });
+
+      // Menu Category Filter
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const menuCards = document.querySelectorAll('#menuItemsContainer .menu-item-card');
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const cat = tab.getAttribute('data-category');
+          filterTabs.forEach(function (t) {
+            t.classList.toggle('active', t === tab);
+          });
+          menuCards.forEach(function (card) {
+            const cardCat = card.getAttribute('data-cat');
+            card.style.display = (cat === 'all' || cardCat === cat) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // Catering Package Pre-selector
+      const pkgButtons = document.querySelectorAll('[data-select-pkg]');
+      const catPkgSelect = document.getElementById('catPkg');
+      const cateringFormBox = document.getElementById('cateringFormBox');
+
+      pkgButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const pkgName = btn.getAttribute('data-select-pkg');
+          if (catPkgSelect && pkgName) {
+            catPkgSelect.value = pkgName;
+          }
+          if (cateringFormBox) {
+            cateringFormBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Helper for validating required fields
+      function bindDemoForm(formId, successId, buildMessage) {
+        const form = document.getElementById(formId);
+        const successBox = document.getElementById(successId);
+        if (!form || !successBox) return;
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          let valid = true;
+          const requiredInputs = form.querySelectorAll('[required]');
+
+          requiredInputs.forEach(function (input) {
+            const fieldWrap = input.closest('.field');
+            const isEmpty = !input.value || !input.value.trim();
+            if (fieldWrap) {
+              fieldWrap.classList.toggle('invalid', isEmpty);
+            }
+            if (isEmpty) valid = false;
+          });
+
+          if (!valid) {
+            successBox.classList.remove('visible');
+            return;
+          }
+
+          successBox.textContent = buildMessage(form);
+          successBox.classList.add('visible');
+          form.reset();
+        });
+
+        form.querySelectorAll('[required]').forEach(function (input) {
+          input.addEventListener('input', function () {
+            const fieldWrap = input.closest('.field');
+            if (fieldWrap && input.value.trim()) {
+              fieldWrap.classList.remove('invalid');
+            }
+          });
+        });
+      }
+
+      bindDemoForm('cateringForm', 'cateringSuccess', function (form) {
+        const name = form.elements.catName.value.trim();
+        const date = form.elements.catDate.value;
+        const pkg = form.elements.catPkg.value;
+        return 'ได้รับข้อมูลจำลองของคุณ ' + name + ' สำหรับแพ็กเกจ "' + pkg + '" (วันที่ ' + date + ') เรียบร้อยแล้ว!';
+      });
+
+      bindDemoForm('contactForm', 'contactSuccess', function (form) {
+        const name = form.elements.conName.value.trim();
+        const topic = form.elements.conTopic.value;
+        return 'บันทึกข้อความจำลองของคุณ ' + name + ' ในหัวข้อ "' + topic + '" เรียบร้อยแล้ว ขอบคุณที่แวะชมเว็บไซต์ต้นแบบครับ!';
+      });
+
+      // Graceful SVG fallback if any external image cannot load offline
+      document.querySelectorAll('img[data-slot]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = 'true';
+          const slotLabel = img.getAttribute('data-slot') || 'Austin Ember Photo';
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c1d18"/><stop offset="100%" stop-color="#8b3216"/></linearGradient></defs>' +
+            '<rect width="800" height="550" fill="url(#g)"/>' +
+            '<circle cx="400" cy="250" r="95" fill="none" stroke="#ffb067" stroke-width="4" opacity="0.55"/>' +
+            '<text x="400" y="255" text-anchor="middle" fill="#fff6ee" font-family="sans-serif" font-size="22" font-weight="600">Austin Ember Pizza</text>' +
+            '<text x="400" y="290" text-anchor="middle" fill="#f3c7a0" font-family="sans-serif" font-size="15">' + slotLabel + '</text>' +
+            '</svg>';
+          img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
